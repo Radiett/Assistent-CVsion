@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Asisstent CVsion - Editorial Dossier Studio</title>
+<style>
+  :root {
+    --navy-950: #0F172A;
+    --navy-900: #1E293B;
+    --navy-800: #334155;
+    --navy-700: #475569;
+    --navy-500: #64748B;
+    --navy-400: #94A3B8;
+    --navy-300: #CBD5E1;
+    --navy-200: #E2E8F0;
+    --navy-100: #F1F5F9;
+    --navy-50:  #F8FAFC;
+    --blue-700: #1D4ED8;
+    --blue-800: #1E40AF;
+    --blue-900: #1E3A8A;
+    --blue-600: #2563EB;
+    --blue-500: #3B82F6;
+    --blue-400: #60A5FA;
+    --blue-300: #93C5FD;
+    --blue-200: #BFDBFE;
+    --blue-50:  #EFF6FF;
+    --green-800: #166534;
+    --green-700: #15803D;
+    --green-400: #4ADE80;
+    --green-300: #86EFAC;
+    --green-200: #BBF7D0;
+    --green-50:  #F0FDF4;
+    --red-800:   #991B1B;
+    --red-700:   #B91C1C;
+    --red-600:   #DC2626;
+    --red-300:   #FCA5A5;
+    --red-200:   #FECACA;
+    --red-50:    #FEF2F2;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--navy-50);
+    color: var(--navy-900);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  a[href], button:not(:disabled), select:not(:disabled), label[for], input[type="checkbox"]:not(:disabled), input[type="file"]:not(:disabled), [role="tab"]:not([aria-disabled="true"]), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled, select:disabled, input:disabled, textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue-700);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Top Editorial Header */
+  .top-header {
+    background-color: var(--navy-950);
+    color: #FFFFFF;
+    border-bottom: 1px solid var(--navy-900);
+  }
+
+  .top-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background-color: var(--blue-700);
+    border: 1px solid var(--blue-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 12px;
+    color: #FFFFFF;
+  }
+
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: block;
+    color: #FFFFFF;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--navy-300);
+    display: block;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    min-height: 44px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-300);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: background-color 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-tab:hover {
+    background-color: var(--navy-900);
+    color: #FFFFFF;
+  }
+
+  .nav-tab:active {
+    background-color: var(--navy-800);
+  }
+
+  .nav-tab.active {
+    background-color: var(--blue-700);
+    color: #FFFFFF;
+    border-color: var(--blue-400);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: var(--navy-900);
+    border: 1px solid var(--navy-800);
+    font-size: 11.5px;
+    color: var(--navy-300);
+  }
+
+  .status-pill .sep {
+    color: var(--navy-700);
+  }
+
+  .status-pill .mono-model {
+    font-family: var(--font-mono);
+    color: #FFFFFF;
+    font-size: 11px;
+  }
+
+  .status-pill .ai-ready {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--green-400);
+    font-weight: 600;
+  }
+
+  /* Page Title Bar */
+  .page-bar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--navy-300);
+  }
+
+  .page-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    flex-wrap: wrap;
+  }
+
+  .page-title {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--navy-950);
+    letter-spacing: -0.02em;
+  }
+
+  .page-subtitle {
+    font-size: 13.5px;
+    color: var(--navy-700);
+    margin-top: 3px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-height: 44px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .btn-primary {
+    background-color: var(--blue-700);
+    color: #FFFFFF;
+    border-color: var(--blue-600);
+  }
+  .btn-primary:hover {
+    background-color: var(--blue-800);
+  }
+  .btn-primary:active {
+    background-color: var(--blue-900);
+  }
+
+  .btn-dark-secondary {
+    background-color: var(--navy-900);
+    color: #FFFFFF;
+    border-color: var(--navy-800);
+  }
+  .btn-dark-secondary:hover {
+    background-color: var(--navy-800);
+  }
+
+  .btn-dark-outline {
+    background-color: transparent;
+    color: var(--navy-200);
+    border-color: var(--navy-700);
+  }
+  .btn-dark-outline:hover {
+    background-color: var(--navy-900);
+  }
+
+  .btn-surface {
+    background-color: #FFFFFF;
+    color: var(--navy-950);
+    border-color: var(--navy-300);
+  }
+  .btn-surface:hover {
+    background-color: var(--blue-50);
+    border-color: var(--blue-700);
+  }
+
+  .btn-navy {
+    background-color: var(--navy-950);
+    color: #FFFFFF;
+    border-color: var(--navy-950);
+  }
+  .btn-navy:hover {
+    background-color: var(--navy-900);
+  }
+
+  .btn-danger-outline {
+    background-color: #FFFFFF;
+    color: var(--red-800);
+    border-color: var(--red-200);
+  }
+  .btn-danger-outline:hover {
+    background-color: var(--red-50);
+  }
+
+  /* Main Workspace */
+  .workspace-main {
+    flex: 1;
+    padding: 24px 0 36px;
+  }
+
+  /* Executive Hero Banner */
+  .hero-dossier {
+    background-color: var(--navy-950);
+    color: #FFFFFF;
+    border: 1px solid var(--navy-900);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .gauge-card {
+    background-color: var(--navy-900);
+    border: 1px solid var(--navy-800);
+    border-radius: 8px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .gauge-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--navy-300);
+    margin-bottom: 10px;
+  }
+
+  .gauge-wrap {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gauge-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gauge-score {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  .gauge-max {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--navy-300);
+    margin-top: 3px;
+  }
+
+  .gauge-badge {
+    margin-top: 10px;
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 4px;
+    background-color: var(--blue-700);
+    color: #FFFFFF;
+    border: 1px solid var(--blue-400);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--navy-900);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--blue-300);
+    display: block;
+  }
+
+  .hero-doc-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+
+  .hero-meta-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--navy-300);
+    background-color: var(--navy-900);
+    border: 1px solid var(--navy-800);
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-summary {
+    font-size: 13.5px;
+    color: var(--navy-200);
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+
+  /* Telemetry Strip */
+  .telemetry-strip {
+    background-color: #FFFFFF;
+    border: 1px solid var(--navy-300);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+
+  .telemetry-cell {
+    padding: 15px 20px;
+    border-right: 1px solid var(--navy-300);
+  }
+  .telemetry-cell:last-child {
+    border-right: none;
+  }
+
+  .telemetry-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-700);
+  }
+
+  .telemetry-val-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .telemetry-val {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy-950);
+  }
+
+  .telemetry-val.green {
+    color: var(--green-700);
+  }
+
+  .telemetry-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .tag-blue {
+    background-color: var(--blue-50);
+    color: var(--blue-900);
+    border: 1px solid var(--blue-200);
+  }
+  .tag-green {
+    background-color: var(--green-50);
+    color: var(--green-800);
+    border: 1px solid var(--green-300);
+  }
+  .tag-red {
+    background-color: var(--red-50);
+    color: var(--red-800);
+    border: 1px solid var(--red-300);
+  }
+
+  /* Grids */
+  .grid-7-5 {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .grid-5-7 {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  /* Panels */
+  .panel {
+    background-color: #FFFFFF;
+    border: 1px solid var(--navy-300);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--navy-300);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-950);
+  }
+
+  .panel-subtitle {
+    font-size: 12px;
+    color: var(--navy-700);
+    margin-top: 2px;
+  }
+
+  .panel-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-700);
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  /* Ledger Rows */
+  .ledger-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ledger-row {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--navy-300);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .ledger-row:last-child {
+    border-bottom: none;
+  }
+
+  .ledger-doc-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy-950);
+    text-decoration: underline;
+  }
+
+  .ledger-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--navy-700);
+    margin-top: 4px;
+  }
+
+  .status-completed {
+    color: var(--green-700);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .score-box {
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-align: right;
+    min-width: 78px;
+  }
+  .score-box .num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 13.5px;
+    display: block;
+    line-height: 1.1;
+  }
+  .score-box .lbl {
+    font-size: 10px;
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Rubric Stacked Bar & Table */
+  .stacked-bar-wrap {
+    padding: 16px 22px 8px;
+  }
+  .stacked-bar {
+    height: 10px;
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    background-color: var(--navy-200);
+  }
+  .rubric-table {
+    padding: 4px 22px 12px;
+  }
+  .rubric-row {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--navy-200);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rubric-row:last-child {
+    border-bottom: none;
+  }
+  .rubric-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-950);
+    display: block;
+  }
+  .rubric-desc {
+    font-size: 11px;
+    color: var(--navy-700);
+    display: block;
+    margin-top: 1px;
+  }
+  .weight-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue-900);
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    padding: 2px 9px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Pipeline Strip (Analyzer) */
+  .pipeline-strip {
+    background-color: #FFFFFF;
+    border: 1px solid var(--navy-300);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 22px;
+    overflow: hidden;
+    list-style: none;
+  }
+  .pipeline-step {
+    padding: 15px 18px;
+    border-right: 1px solid var(--navy-300);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .pipeline-step:last-child {
+    border-right: none;
+  }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    background-color: var(--navy-950);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-950);
+  }
+  .step-desc {
+    font-size: 11px;
+    color: var(--navy-700);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+
+  /* Dropzone */
+  .dropzone {
+    border: 2px dashed var(--navy-400);
+    background-color: var(--navy-50);
+    border-radius: 8px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .dropzone-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    color: var(--blue-700);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .file-input-native {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--navy-900);
+    background-color: #FFFFFF;
+    border: 1px solid var(--navy-300);
+    border-radius: 6px;
+    padding: 6px;
+  }
+  .file-input-native::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border-radius: 5px;
+    border: 1px solid var(--navy-300);
+    background-color: #FFFFFF;
+    color: var(--navy-950);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .checkbox-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--navy-50);
+    border: 1px solid var(--navy-300);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-950);
+  }
+
+  /* Compact 2-col Rubric Reference */
+  .mini-rubric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 16px 20px;
+  }
+  .mini-rubric-item {
+    padding: 8px 12px;
+    border-radius: 5px;
+    background-color: var(--navy-50);
+    border: 1px solid var(--navy-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  /* Excerpt Box */
+  .excerpt-box {
+    background-color: var(--navy-50);
+    border: 1px solid var(--navy-300);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 12px 0;
+  }
+  .excerpt-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--navy-700);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .excerpt-text {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--navy-900);
+    line-height: 1.55;
+  }
+
+  /* Job Match Cards */
+  .evidence-box {
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 12px;
+  }
+  .evidence-green {
+    background-color: var(--green-50);
+    border: 1px solid var(--green-300);
+  }
+  .evidence-red {
+    background-color: var(--red-50);
+    border: 1px solid var(--red-300);
+  }
+  .evidence-slate {
+    background-color: var(--navy-50);
+    border: 1px solid var(--navy-300);
+  }
+  .evidence-blue {
+    background-color: var(--blue-50);
+    border: 1px solid var(--blue-300);
+  }
+  .evidence-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .skill-item {
+    background-color: #FFFFFF;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+  .skill-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Form controls */
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+  }
+  .form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--navy-300);
+    background-color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--navy-950);
+  }
+  select.form-control {
+    background-color: var(--navy-50);
+    font-weight: 500;
+  }
+
+  /* Single Optional Draggable Radial Capsule */
+  .radial-capsule {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--navy-950);
+    color: #FFFFFF;
+    border: 1px solid var(--navy-800);
+    border-radius: 9999px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  }
+  .radial-drag-btn {
+    min-height: 44px;
+    min-width: 34px;
+    padding: 0 8px 0 12px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--navy-900);
+    color: var(--blue-300);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px 0 0 9999px;
+  }
+  .radial-open-btn {
+    min-height: 44px;
+    padding: 6px 16px 6px 10px;
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 0 9999px 9999px 0;
+    text-align: left;
+  }
+  .radial-orb {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background-color: var(--blue-700);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Modal Dialog */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--navy-300);
+    border-radius: 8px;
+    max-width: 680px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--navy-300);
+    padding: 14px 0;
+    font-size: 12px;
+    color: var(--navy-700);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--navy-700);
+    font-weight: 500;
+  }
+
+  .view-section {
+    display: none;
+  }
+  .view-section.active {
+    display: block;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid, .grid-7-5, .grid-5-7, .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    .telemetry-strip, .pipeline-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .container {
+      padding: 0 16px;
+    }
+    .telemetry-strip, .pipeline-strip, .mini-rubric-grid {
+      grid-template-columns: 1fr;
+    }
+    .ledger-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Single Optional Draggable Radial Capsule -->
+  <aside class="radial-capsule" id="radial-capsule" aria-label="Pintasan Navigasi Radial (Dapat Digeser)">
+    <button type="button" class="radial-drag-btn" id="radial-drag-btn" aria-label="Geser posisi tombol radial dengan tombol panah">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+    </button>
+    <button type="button" class="radial-open-btn" id="radial-trigger-btn" onclick="openModal('Inspeksi Pintasan Radial 360°', 'Pintasan cepat untuk berpindah antar modul Dashboard, CV Analyzer, dan Job Matching.');" aria-label="Buka pintasan radial">
+      <span class="radial-orb">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      </span>
+      <span>
+        <span style="display:block;font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:0.06em;color:var(--navy-300);">Radial • Geser</span>
+        <span id="radial-active-label" style="display:block;font-size:12px;font-weight:700;color:#FFFFFF;line-height:1.15;">Dashboard</span>
+      </span>
+    </button>
+  </aside>
+
+  <!-- Primary Editorial Top Bar -->
+  <header class="top-header">
+    <div class="container top-header-inner">
+      <a href="#dashboard" class="brand-link" onclick="switchScreen('dashboard'); return false;">
+        <span class="brand-mark">CV</span>
+        <span>
+          <span class="brand-title">Asisstent CVsion</span>
+          <span class="brand-sub">Studio Evaluasi CV &amp; ATS Lokal</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Navigasi Utama Workspace">
+        <a href="#dashboard" id="tab-dashboard" class="nav-tab active" onclick="switchScreen('dashboard'); return false;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#analyzer" id="tab-analyzer" class="nav-tab" onclick="switchScreen('analyzer'); return false;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></svg>
+          <span>CV Analyzer</span>
+        </a>
+        <a href="#job-matching" id="tab-job-matching" class="nav-tab" onclick="switchScreen('job-matching'); return false;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Job Matching</span>
+        </a>
+        <a href="#dashboard" class="nav-tab" onclick="openModal('Arsip & Komparasi Skor CV', 'Menampilkan matriks perbandingan berdampingan antara dua sesi evaluasi CV.'); return false;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span>Riwayat &amp; Komparasi</span>
+        </a>
+        <a href="#dashboard" class="nav-tab" onclick="openModal('Status Sistem & Konfigurasi Lokal', 'MySQL Lokal (127.0.0.1:3306) terhubung. Model aktif: gemini-flash-lite-latest.'); return false;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="status-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>127.0.0.1 • MySQL Lokal</span>
+        <span class="sep">|</span>
+        <span class="mono-model">gemini-flash-lite-latest</span>
+        <span class="sep">|</span>
+        <span class="ai-ready">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          AI Siap
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-bar">
+    <div class="container page-bar-inner">
+      <div>
+        <h1 class="page-title" id="main-page-title">Executive CV Workspace</h1>
+        <p class="page-subtitle" id="main-page-subtitle">Pantau kualitas dokumen CV Anda, tinjau evaluasi rubrik 8 dimensi, dan kelola arsip analisis lokal.</p>
+      </div>
+      <div id="main-page-action">
+        <a href="#analyzer" class="btn btn-primary" onclick="switchScreen('analyzer'); return false;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <span>Unggah &amp; Analisis CV Baru</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace-main container">
+    <!-- VIEW 1: EXECUTIVE CV WORKSPACE (DASHBOARD) -->
+    <div id="view-dashboard" class="view-section active">
+      <!-- Focal Point 1: Executive Dossier Hero Banner -->
+      <section class="hero-dossier" aria-label="Dossier Evaluasi Terakhir">
+        <div class="hero-grid">
+          <div class="gauge-card">
+            <span class="gauge-label">Skor Evaluasi Terbaru</span>
+            <div class="gauge-wrap" role="img" aria-label="Skor Evaluasi Terbaru: 90 dari 100">
+              <svg width="118" height="118" viewBox="0 0 118 118" style="transform: rotate(-90deg);" aria-hidden="true">
+                <circle cx="59" cy="59" r="49" fill="transparent" stroke="#0F172A" stroke-width="10"/>
+                <circle cx="59" cy="59" r="49" fill="transparent" stroke="#4ADE80" stroke-width="10" stroke-dasharray="307.87" stroke-dashoffset="30.78" stroke-linecap="round"/>
+              </svg>
+              <div class="gauge-center">
+                <span class="gauge-score">90</span>
+                <span class="gauge-max">/ 100</span>
+              </div>
+            </div>
+            <span class="gauge-badge">Excellent</span>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <div>
+                <span class="hero-kicker">Dossier Evaluasi Terakhir • Sesi #3</span>
+                <h2 class="hero-doc-title">Resume - Rafha Aditya Putra Yamani 2026.pdf</h2>
+              </div>
+              <span class="hero-meta-chip">Selesai: 23 Nov 2026, 02:24</span>
+            </div>
+
+            <p class="hero-summary">
+              CV ini milik seorang pengembang web full-stack yang sangat produktif, memiliki keahlian teknis kuat di ekosistem modern seperti Laravel, React, TypeScript, dan Docker, serta menunjukkan prestasi nyata di usia muda. Namun, struktur dokumen perlu dioptimalkan agar lebih konsisten untuk sistem ATS.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" onclick="openModal('Rincian 8 Kategori & Saran Rewrite (#3)', 'Skor Overall: 90/100 (Excellent). Kategori tertinggi: Work Experience (94/100), Skills & Relevance (92/100).');">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                <span>Buka Rincian 8 Kategori &amp; Saran Rewrite</span>
+              </button>
+              <button type="button" class="btn btn-dark-secondary" onclick="openModal('Ekspor Laporan PDF (A4)', 'Laporan PDF A4 untuk Resume - Rafha Aditya Putra Yamani 2026.pdf siap diunduh dari penyimpanan lokal.');">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Unduh Laporan PDF (A4)</span>
+              </button>
+              <a href="#job-matching" class="btn btn-dark-outline" onclick="switchScreen('job-matching'); return false;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Cocokkan dengan Lowongan Kerja</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Telemetry Strip (Single Bordered Ledger) -->
+      <section class="telemetry-strip" aria-label="Ringkasan Metrik Evaluasi Lokal">
+        <div class="telemetry-cell">
+          <div class="telemetry-label">Total CV Dianalisis</div>
+          <div class="telemetry-val-row">
+            <span class="telemetry-val">3</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--navy-700);">3 file PDF tersimpan</span>
+          </div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">Rata-Rata Skor CV</div>
+          <div class="telemetry-val-row">
+            <span class="telemetry-val">82/100</span>
+            <span class="telemetry-tag tag-blue">Very Good</span>
+          </div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">Skor CV Tertinggi</div>
+          <div class="telemetry-val-row">
+            <span class="telemetry-val green">90/100</span>
+            <span class="telemetry-tag tag-green">Excellent</span>
+          </div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">Simulasi Job Match</div>
+          <div class="telemetry-val-row">
+            <span class="telemetry-val">1</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--navy-700);">Software Engineer (35%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Asymmetric 7:5 Split Body -->
+      <div class="grid-7-5">
+        <section class="panel" aria-label="Arsip Evaluasi Terbaru">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Arsip Evaluasi Terbaru</h2>
+              <p class="panel-subtitle">Pilih sesi analisis untuk membuka rincian 8 dimensi rubrik atau mengunduh PDF A4.</p>
+            </div>
+            <a href="#analyzer" class="panel-link" onclick="switchScreen('analyzer'); return false;">Lihat Semua Dokumen</a>
+          </div>
+
+          <div class="ledger-list">
+            <div class="ledger-row">
+              <div>
+                <div>
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-700);margin-right:6px;">#3</span>
+                  <a href="#analyzer" class="ledger-doc-name" onclick="openModal('Dossier #3: Resume - Rafha Aditya Putra Yamani 2026.pdf', 'Skor Akhir: 90/100 (Excellent). Dievaluasi pada 23 Nov 2026, 02:24.'); return false;">Resume - Rafha Aditya Putra Yamani 2026.pdf</a>
+                </div>
+                <div class="ledger-meta">
+                  <span class="status-completed">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    completed
+                  </span>
+                  <span>•</span>
+                  <span style="font-family:var(--font-mono);">23 Nov 2026, 02:24</span>
+                  <span>•</span>
+                  <span>544 KB</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="score-box tag-green">
+                  <span class="num">90/100</span>
+                  <span class="lbl">Excellent</span>
+                </div>
+                <button type="button" class="btn btn-surface" onclick="openModal('Dossier #3: Resume - Rafha Aditya Putra Yamani 2026.pdf', 'Skor Akhir: 90/100 (Excellent).');">
+                  <span>Buka Dossier</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ledger-row">
+              <div>
+                <div>
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-700);margin-right:6px;">#2</span>
+                  <a href="#analyzer" class="ledger-doc-name" onclick="openModal('Dossier #2: CV Ade Setiawan - May 2025 (1).pdf', 'Skor Akhir: 75/100 (Good). Dievaluasi pada 20 Nov 2026, 13:03.'); return false;">CV Ade Setiawan - May 2025 (1).pdf</a>
+                </div>
+                <div class="ledger-meta">
+                  <span class="status-completed">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    completed
+                  </span>
+                  <span>•</span>
+                  <span style="font-family:var(--font-mono);">20 Nov 2026, 13:03</span>
+                  <span>•</span>
+                  <span>320.3 KB</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="score-box tag-blue">
+                  <span class="num">75/100</span>
+                  <span class="lbl">Good</span>
+                </div>
+                <button type="button" class="btn btn-surface" onclick="openModal('Dossier #2: CV Ade Setiawan - May 2025 (1).pdf', 'Skor Akhir: 75/100 (Good).');">
+                  <span>Buka Dossier</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ledger-row">
+              <div>
+                <div>
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--navy-700);margin-right:6px;">#1</span>
+                  <a href="#analyzer" class="ledger-doc-name" onclick="openModal('Dossier #1: Resume - Dimas Prakoso 2024 (2).pdf', 'Skor Akhir: 81/100 (Very Good). Dievaluasi pada 20 Nov 2026, 07:26.'); return false;">Resume - Dimas Prakoso 2024 (2).pdf</a>
+                </div>
+                <div class="ledger-meta">
+                  <span class="status-completed">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    completed
+                  </span>
+                  <span>•</span>
+                  <span style="font-family:var(--font-mono);">20 Nov 2026, 07:26</span>
+                  <span>•</span>
+                  <span>412 KB</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="score-box tag-green">
+                  <span class="num">81/100</span>
+                  <span class="lbl">Very Good</span>
+                </div>
+                <button type="button" class="btn btn-surface" onclick="openModal('Dossier #1: Resume - Dimas Prakoso 2024 (2).pdf', 'Skor Akhir: 81/100 (Very Good).');">
+                  <span>Buka Dossier</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Unified 8-Dimension Rubric Proportion Table -->
+        <section class="panel" aria-label="Standar Bobot 8 Rubrik ATS">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Standar Bobot 8 Rubrik ATS</h2>
+              <p class="panel-subtitle">Distribusi kontribusi penilaian baku (Total 100%)</p>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:4px;background:var(--navy-950);color:#FFFFFF;">100%</span>
+          </div>
+
+          <div class="stacked-bar-wrap" aria-hidden="true">
+            <div class="stacked-bar">
+              <div style="width:20%;background:#1D4ED8;"></div>
+              <div style="width:15%;background:#2563EB;"></div>
+              <div style="width:15%;background:#3B82F6;"></div>
+              <div style="width:10%;background:#0F172A;"></div>
+              <div style="width:10%;background:#1E293B;"></div>
+              <div style="width:10%;background:#334155;"></div>
+              <div style="width:10%;background:#475569;"></div>
+              <div style="width:10%;background:#64748B;"></div>
+            </div>
+          </div>
+
+          <div class="rubric-table">
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Work Experience</span>
+                <span class="rubric-desc">Dampak nyata, kata kerja aktif &amp; hasil terukur</span>
+              </div>
+              <span class="weight-pill">20%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">CV Structure</span>
+                <span class="rubric-desc">Hierarki bagian &amp; keterbacaan dokumen</span>
+              </div>
+              <span class="weight-pill">15%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Skills &amp; Relevance</span>
+                <span class="rubric-desc">Keahlian teknis, peralatan &amp; pengelompokan</span>
+              </div>
+              <span class="weight-pill">15%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Professional Summary</span>
+                <span class="rubric-desc">Kejelasan profil &amp; fokus posisi</span>
+              </div>
+              <span class="weight-pill">10%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Education</span>
+                <span class="rubric-desc">Riwayat akademik &amp; relevansi bidang</span>
+              </div>
+              <span class="weight-pill">10%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Achievements</span>
+                <span class="rubric-desc">Bukti pencapaian &amp; metrik proyek</span>
+              </div>
+              <span class="weight-pill">10%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">Language &amp; Grammar</span>
+                <span class="rubric-desc">Konsistensi tata bahasa &amp; ketepatan istilah</span>
+              </div>
+              <span class="weight-pill">10%</span>
+            </div>
+            <div class="rubric-row">
+              <div>
+                <span class="rubric-name">ATS Readability</span>
+                <span class="rubric-desc">Keterbacaan teks PDF, heading &amp; kontak standar</span>
+              </div>
+              <span class="weight-pill">10%</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2: CV ANALYZER & PDF EXTRACTOR -->
+    <div id="view-analyzer" class="view-section">
+      <ol class="pipeline-strip" aria-label="Alur Pemrosesan CV">
+        <li class="pipeline-step">
+          <span class="step-num">01</span>
+          <div>
+            <div class="step-title">Validasi &amp; Simpan Privat</div>
+            <p class="step-desc">Cek header PDF &lt;= 10 MB &amp; simpan lokal dengan UUID.</p>
+          </div>
+        </li>
+        <li class="pipeline-step">
+          <span class="step-num">02</span>
+          <div>
+            <div class="step-title">Ekstraksi Teks &amp; Cek ATS</div>
+            <p class="step-desc">Ekstrak teks lokal, deteksi PDF scan, email, telepon &amp; heading.</p>
+          </div>
+        </li>
+        <li class="pipeline-step">
+          <span class="step-num">03</span>
+          <div>
+            <div class="step-title">Evaluasi 8 Rubrik AI</div>
+            <p class="step-desc">Penilaian terstruktur oleh Google Gemini atas teks CV.</p>
+          </div>
+        </li>
+        <li class="pipeline-step">
+          <span class="step-num">04</span>
+          <div>
+            <div class="step-title">Skor Tertimbang &amp; Rewrite</div>
+            <p class="step-desc">Kalkulasi skor (0-100) &amp; rekomendasi kalimat Before/After.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="grid-5-7">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="panel" aria-label="Unggah Dokumen CV Baru">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Unggah Dokumen CV Baru</h2>
+                <p class="panel-subtitle">Maksimum 10 MB • Penyimpanan privat lokal</p>
+              </div>
+              <span class="weight-pill">.PDF</span>
+            </div>
+
+            <form style="padding:20px 22px;display:flex;flex-direction:column;gap:14px;" onsubmit="openModal('Validasi Dokumen PDF', 'Silakan pilih file PDF CV dari komputer Anda untuk memulai ekstraksi teks lokal.'); return false;">
+              <div class="dropzone">
+                <div class="dropzone-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                </div>
+                <label for="mock-pdf-input" style="display:block;font-size:13.5px;font-weight:700;color:var(--navy-950);">
+                  Tarik &amp; Lepas File PDF CV, atau Pilih File
+                </label>
+                <p style="font-size:11.5px;color:var(--navy-700);margin-top:4px;">
+                  Pastikan PDF memiliki teks yang dapat dipilih (bukan gambar hasil scan tanpa OCR).
+                </p>
+
+                <input id="mock-pdf-input" type="file" accept=".pdf,application/pdf" class="file-input-native" />
+              </div>
+
+              <div class="checkbox-box">
+                <input id="auto-eval-check" type="checkbox" checked style="width:16px;height:16px;margin-top:2px;accent-color:var(--blue-700);" />
+                <label for="auto-eval-check">
+                  Langsung jalankan evaluasi 8 kategori dengan Google Gemini setelah ekstraksi selesai
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;font-size:13px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span>Unggah, Ekstrak &amp; Analisis CV Sekarang</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="panel" aria-label="Komposisi Bobot 8 Kategori Evaluasi">
+            <div class="panel-header" style="padding:14px 20px;">
+              <div>
+                <h2 class="panel-title" style="font-size:14px;">Komposisi Bobot 8 Kategori Evaluasi</h2>
+                <p class="panel-subtitle">Kontribusi setiap dimensi terhadap skor akhir (0-100)</p>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--navy-950);color:#FFFFFF;">8 Dimensi</span>
+            </div>
+            <div class="mini-rubric-grid">
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Work Experience</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">20%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">CV Structure</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">15%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Skills &amp; Relevance</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">15%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Professional Summary</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">10%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Education</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">10%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Achievements</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">10%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">Language &amp; Grammar</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">10%</span></div>
+              <div class="mini-rubric-item"><span style="font-weight:600;color:var(--navy-950);">ATS Readability</span><span style="font-family:var(--font-mono);font-weight:700;color:var(--blue-900);">10%</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" aria-label="Repositori Dokumen CV Lokal">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Repositori Dokumen CV Lokal (3)</h2>
+              <p class="panel-subtitle">Dokumen yang telah diekstrak tersimpan secara lokal dan dapat dianalisis ulang kapan saja.</p>
+            </div>
+          </div>
+
+          <div class="ledger-list">
+            <article style="padding:20px 22px;border-bottom:1px solid var(--navy-300);">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <h3 style="font-size:14px;font-weight:700;color:var(--navy-950);">Resume - Rafha Aditya Putra Yamani 2026.pdf</h3>
+                  <p style="font-family:var(--font-mono);font-size:11.5px;color:var(--navy-700);margin-top:2px;">544 KB • 6.442 karakter • 23 Nov 2026, 02:24</p>
+                </div>
+                <span class="telemetry-tag tag-green" style="font-family:var(--font-mono);">completed</span>
+              </div>
+
+              <div class="excerpt-box">
+                <span class="excerpt-label">Cuplikan Teks Hasil Ekstraksi</span>
+                <p class="excerpt-text">Rafha Aditya Putra Yamani Full-Stack Web Developer specializing in modern web architecture across Laravel, React, TypeScript, Next.js, Inertia.js, and Tailwind CSS. Experienced in...</p>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn tag-green" style="font-weight:700;" onclick="openModal('Dossier #3: Resume - Rafha Aditya Putra Yamani 2026.pdf', 'Skor Akhir: 90/100 (Excellent).');">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span>Buka Hasil (completed • Skor 90/100)</span>
+                </button>
+                <button type="button" class="btn btn-navy" onclick="openModal('Analisis Ulang Dijadwalkan', 'Menjalankan evaluasi ulang 8 kategori dengan Google Gemini untuk dokumen ini.');">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Analisis Ulang</span>
+                </button>
+                <button type="button" class="btn btn-danger-outline" style="margin-left:auto;" onclick="openModal('Konfirmasi Hapus Dokumen', 'Dokumen hanya akan dihapus setelah Anda mengonfirmasi penghapusan.');">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Hapus</span>
+                </button>
+              </div>
+            </article>
+
+            <article style="padding:20px 22px;border-bottom:1px solid var(--navy-300);">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                <div>
+                  <h3 style="font-size:14px;font-weight:700;color:var(--navy-950);">CV Ade Setiawan - May 2025 (1).pdf</h3>
+                  <p style="font-family:var(--font-mono);font-size:11.5px;color:var(--navy-700);margin-top:2px;">320.3 KB • 9.412 karakter • 20 Nov 2026, 13:02</p>
+                </div>
+                <span class="telemetry-tag tag-green" style="font-family:var(--font-mono);">completed</span>
+              </div>
+
+              <div class="excerpt-box">
+                <span class="excerpt-label">Cuplikan Teks Hasil Ekstraksi</span>
+                <p class="excerpt-text">Ade Setiawan Operations &amp; Project Coordinator with 4+ years handling cross-functional logistics, vendor procurement, SLA tracking, and quarterly budget reporting...</p>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn tag-blue" style="font-weight:700;" onclick="openModal('Dossier #2: CV Ade Setiawan - May 2025 (1).pdf', 'Skor Akhir: 75/100 (Good).');">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  <span>Buka Hasil (completed • Skor 75/100)</span>
+                </button>
+                <button type="button" class="btn btn-navy" onclick="openModal('Analisis Ulang Dijadwalkan', 'Menjalankan evaluasi ulang 8 kategori dengan Google Gemini untuk dokumen ini.');">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Analisis Ulang</span>
+                </button>
+                <button type="button" class="btn btn-danger-outline" style="margin-left:auto;" onclick="openModal('Konfirmasi Hapus Dokumen', 'Dokumen hanya akan dihapus setelah Anda mengonfirmasi penghapusan.');">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Hapus</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 3: JOB DESCRIPTION MATCHING STUDIO -->
+    <div id="view-job-matching" class="view-section">
+      <section class="panel" style="margin-bottom:24px;" aria-label="Laporan Kecocokan Lowongan">
+        <div class="hero-dossier" style="margin-bottom:0;border:none;border-radius:0;">
+          <div class="hero-grid">
+            <div class="gauge-card">
+              <span class="gauge-label">Job Match Score</span>
+              <div class="gauge-wrap" role="img" aria-label="Job Match Score: 35 dari 100">
+                <svg width="112" height="112" viewBox="0 0 112 112" style="transform: rotate(-90deg);" aria-hidden="true">
+                  <circle cx="56" cy="56" r="46" fill="transparent" stroke="#0F172A" stroke-width="10"/>
+                  <circle cx="56" cy="56" r="46" fill="transparent" stroke="#DC2626" stroke-width="10" stroke-dasharray="289.02" stroke-dashoffset="187.86" stroke-linecap="round"/>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-score" style="font-size:26px;">35</span>
+                  <span class="gauge-max">/ 100</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-content">
+              <div class="hero-top-row">
+                <div>
+                  <span class="hero-kicker">Laporan Kecocokan Lowongan • #1</span>
+                  <h2 class="hero-doc-title">Software Engineer • 1Ci</h2>
+                </div>
+                <a href="#dashboard" class="hero-meta-chip" style="color:var(--blue-300);" onclick="openModal('Dossier #1: Resume - Dimas Prakoso 2024 (2).pdf', 'Skor Evaluasi CV: 81/100 (Very Good).'); return false;">
+                  <span>CV: Resume - Dimas Prakoso 2024 (2).pdf</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                </a>
+              </div>
+
+              <p class="hero-summary">
+                Kandidat memiliki pengalaman yang sangat kuat di bidang pengembangan bisnis (business development), manajemen penjualan, dan implementasi ERP, namun CV menunjukkan ketiadaan pengalaman teknis sebagai Full Stack Software Engineer yang diminta oleh posisi ini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:18px;">
+          <div class="grid-2">
+            <div class="evidence-box evidence-green">
+              <h3 class="evidence-title" style="color:var(--green-800);border-bottom:1px solid var(--green-300);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Keahlian yang Cocok (0)</span>
+              </h3>
+              <p style="background:#FFFFFF;border:1px solid var(--green-200);border-radius:5px;padding:12px;color:var(--green-800);line-height:1.55;">
+                Tidak ada keahlian teknis utama pada lowongan ini yang ditemukan secara eksplisit di CV kandidat. Tambahkan bukti keahlian pemrograman terkait jika Anda memilikinya.
+              </p>
+            </div>
+
+            <div class="evidence-box evidence-red">
+              <h3 class="evidence-title" style="color:var(--red-800);border-bottom:1px solid var(--red-300);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                <span>Keahlian Belum Tercantum di CV (2)</span>
+              </h3>
+              <div class="skill-item" style="border:1px solid var(--red-200);">Full Stack Development</div>
+              <div class="skill-item" style="border:1px solid var(--red-200);">Pemrograman Perangkat Lunak</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="evidence-box evidence-slate">
+              <h3 class="evidence-title" style="color:var(--navy-950);border-bottom:1px solid var(--navy-300);">
+                <span>Bukti Pengalaman yang Relevan</span>
+              </h3>
+              <ul style="padding-left:18px;color:var(--navy-900);line-height:1.6;">
+                <li>Pengalaman bekerja di industri perangkat lunak sebagai Country Manager di 1Ci International LLC</li>
+              </ul>
+            </div>
+
+            <div class="evidence-box evidence-slate">
+              <h3 class="evidence-title" style="color:var(--navy-950);border-bottom:1px solid var(--navy-300);">
+                <span>Kesenjangan Pengalaman (Experience Gaps)</span>
+              </h3>
+              <ul style="padding-left:18px;color:var(--navy-900);line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+                <li>Kandidat tidak memiliki latar belakang pengalaman menulis kode atau membangun aplikasi sebagai pengembang perangkat lunak penuh (Full Stack)</li>
+                <li>Pengalaman kerja kandidat terfokus pada penjualan, pengembangan bisnis, dan manajemen operasional alih-alih teknik perangkat lunak</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <h3 style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--navy-950);margin-bottom:8px;">
+                Kata Kunci Lowongan yang Terdeteksi di CV
+              </h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="weight-pill" style="padding:4px 12px;">1Ci</span>
+                <span class="weight-pill" style="padding:4px 12px;">IT</span>
+                <span class="weight-pill" style="padding:4px 12px;">Software</span>
+              </div>
+            </div>
+
+            <div class="evidence-box evidence-blue">
+              <h3 class="evidence-title" style="color:var(--blue-900);border-bottom:none;padding-bottom:0;margin-bottom:6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Rekomendasi Penyesuaian CV untuk Posisi Ini</span>
+              </h3>
+              <ul style="padding-left:18px;color:var(--navy-900);line-height:1.6;display:flex;flex-direction:column;gap:4px;">
+                <li>Pertimbangkan posisi ini hanya jika perusahaan mencari kandidat dari sisi manajemen bisnis IT atau manajemen produk</li>
+                <li>Kandidat perlu menambahkan portofolio proyek pemrograman jika ingin melamar posisi teknis seperti Software Engineer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-7-5">
+        <section class="panel" aria-label="Simulasi Kecocokan Lowongan Pekerjaan Baru">
+          <div class="panel-header">
+            <h2 class="panel-title">Simulasi Kecocokan Lowongan Pekerjaan Baru</h2>
+          </div>
+          <form style="padding:20px 22px;" onsubmit="openModal('Evaluasi Kecocokan Lowongan', 'Menjalankan analisis pencocokan CV terhadap deskripsi lowongan pekerjaan yang dimasukkan.'); return false;">
+            <div class="form-group">
+              <label class="form-label" for="cv-select-mock">Pilih Hasil Analisis CV</label>
+              <select id="cv-select-mock" class="form-control">
+                <option value="3">#3 Resume - Rafha Aditya Putra Yamani 2026.pdf (Skor: 90/100)</option>
+                <option value="1">#1 Resume - Dimas Prakoso 2024 (2).pdf (Skor: 81/100)</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="job-title-mock">Job Title / Posisi (Wajib)</label>
+                <input id="job-title-mock" type="text" class="form-control" placeholder="Contoh: Backend Engineer (Laravel)" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="company-mock">Nama Perusahaan (Opsional)</label>
+                <input id="company-mock" type="text" class="form-control" placeholder="Masukkan nama perusahaan tujuan" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="skills-mock">Keahlian Utama yang Dibutuhkan (Opsional)</label>
+              <input id="skills-mock" type="text" class="form-control" placeholder="Contoh: PHP 8.2, Laravel, MySQL, React, REST API" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Jalankan Evaluasi Kecocokan CV</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Riwayat Pencocokan Pekerjaan">
+          <div class="panel-header">
+            <h2 class="panel-title">Riwayat Pencocokan Pekerjaan (1)</h2>
+          </div>
+          <div style="padding:18px 22px;">
+            <div style="padding:16px;border-radius:8px;border:1px solid var(--blue-700);background:var(--blue-50);">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div>
+                  <a href="#job-matching" onclick="openModal('Rincian Match #1: Software Engineer (1Ci)', 'Skor Kecocokan: 35% terhadap Resume - Dimas Prakoso 2024 (2).pdf.'); return false;" style="font-size:14px;font-weight:700;color:var(--navy-950);text-decoration:underline;">Software Engineer</a>
+                  <p style="font-size:12px;color:var(--navy-700);margin-top:3px;">1Ci • Resume - Dimas Prakoso 2024 (2).pdf</p>
+                  <p style="font-family:var(--font-mono);font-size:11px;color:var(--navy-700);margin-top:2px;">20 Nov 2026, 13:04</p>
+                </div>
+                <span class="telemetry-tag tag-red" style="font-family:var(--font-mono);font-size:13px;font-weight:700;padding:4px 10px;">35%</span>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+                <button type="button" class="btn btn-surface" onclick="openModal('Rincian Match #1: Software Engineer (1Ci)', 'Skor Kecocokan: 35% terhadap Resume - Dimas Prakoso 2024 (2).pdf.');">Tampilkan Rincian</button>
+                <button type="button" class="btn btn-danger-outline" onclick="openModal('Konfirmasi Hapus Riwayat Match', 'Hasil pencocokan posisi Software Engineer akan dihapus setelah konfirmasi.');">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Asisstent CVsion v2.0.0 • Penyimpanan &amp; Evaluasi CV Lokal (127.0.0.1)</span>
+      <div class="footer-links">
+        <a href="#analyzer" onclick="switchScreen('analyzer'); return false;">CV Analyzer</a>
+        <a href="#job-matching" onclick="switchScreen('job-matching'); return false;">Job Matching</a>
+        <a href="#dashboard" onclick="openModal('Arsip & Komparasi Skor CV', 'Menampilkan matriks perbandingan berdampingan antara dua sesi evaluasi CV.'); return false;">Riwayat &amp; Komparasi</a>
+        <a href="#dashboard" onclick="openModal('Status Sistem & Konfigurasi Lokal', 'MySQL Lokal (127.0.0.1:3306) terhubung.'); return false;">Pengaturan Sistem</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Accessible Inspection Modal (Closable with Escape) -->
+<div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="panel-header" style="background:var(--navy-950);color:#FFFFFF;">
+      <h2 id="modal-title" class="panel-title" style="color:#FFFFFF;">Rincian Dossier</h2>
+      <button type="button" class="btn btn-dark-secondary" style="min-height:36px;padding:4px 12px;" onclick="closeModal()" aria-label="Tutup dialog">Tutup (Esc)</button>
+    </div>
+    <div style="padding:20px 22px;">
+      <p id="modal-body" style="font-size:13.5px;color:var(--navy-900);line-height:1.6;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  var screenMeta = {
+    'dashboard': {
+      label: 'Dashboard',
+      title: 'Executive CV Workspace',
+      subtitle: 'Pantau kualitas dokumen CV Anda, tinjau evaluasi rubrik 8 dimensi, dan kelola arsip analisis lokal.',
+      showAction: true
+    },
+    'analyzer': {
+      label: 'Analyzer',
+      title: 'CV Analyzer & PDF Extractor',
+      subtitle: 'Unggah dokumen CV berformat PDF (maks. 10 MB) untuk diekstrak secara lokal dan dievaluasi pada 8 dimensi standar ATS.',
+      showAction: false
+    },
+    'job-matching': {
+      label: 'Job Match',
+      title: 'Job Description Matching Studio',
+      subtitle: 'Bandingkan bukti pengalaman dan keahlian faktual pada CV Anda terhadap kualifikasi lowongan pekerjaan spesifik.',
+      showAction: false
+    }
+  };
+
+  function switchScreen(screen) {
+    var views = ['dashboard', 'analyzer', 'job-matching'];
+    views.forEach(function(v) {
+      var el = document.getElementById('view-' + v);
+      var tab = document.getElementById('tab-' + v);
+      if (el) el.classList.toggle('active', v === screen);
+      if (tab) {
+        tab.classList.toggle('active', v === screen);
+        if (v === screen) {
+          tab.setAttribute('aria-current', 'page');
+        } else {
+          tab.removeAttribute('aria-current');
+        }
+      }
+    });
+    var meta = screenMeta[screen];
+    if (meta) {
+      document.getElementById('main-page-title').textContent = meta.title;
+      document.getElementById('main-page-subtitle').textContent = meta.subtitle;
+      document.getElementById('main-page-action').style.display = meta.showAction ? 'block' : 'none';
+      document.getElementById('radial-active-label').textContent = meta.label;
+    }
+  }
+
+  function openModal(title, body) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').textContent = body;
+    document.getElementById('info-modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('info-modal').classList.remove('open');
+  }
+
+  window.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var view = params.get('view') || window.location.hash.replace('#', '');
+    if (view === 'analyzer' || view === 'job-matching' || view === 'dashboard') {
+      switchScreen(view);
+    }
+  })();
+</script>
+</body>
+</html>
